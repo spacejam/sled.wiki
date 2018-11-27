@@ -1,3 +1,5 @@
+Here's a look at where sled is at, and where it's going architecturally. The system is very much under active development, and we have a ways to go.
+
 ### Indexing
 sled is indexed using a Bw-Tree, which can achieve B+ tree-like read performance with LSM-tree-like write performance. Some recent research has suggested that a concurrent Adaptive Radix Tree (ART) may be able to perform significantly better for indexing, but said research has not sufficiently demonstrated that this is the case for an ART that is backed by disk. The Bw-Tree in sled is a relatively small amount of code compared to the pagecache underneath, and we will experiment with an ART that is backed by the same pagecache, comparing performance. But this is not a short-term priority.
 
@@ -32,11 +34,17 @@ As of November 2018, sled is naive about where it puts rewritten pages. Future d
 ### IO
 
 ### Replication
+We want to give database implementors great tools for replicating their data backed by sled. We will provide first-class binary replication stream access, as well as subscription to high level tree updates that happen on specified prefixes.
+
+We will likely include a default replication implementation, based either on raft or harpoon (raft but with leases instead of a paxos register-based leadership mechanism to protect against bouncing leadership in the presence of partitions).
 
 ### Reclamation
+We use epoch-based reclamation to ensure that we don't free memory until any possible witnessing threads are done with their work. This is the mechanism that lets us return zero-copy to values in our pagecache for tree gets.
 
 ### Checkpointing
-Sled has an extremely naive checkpoint strategy. It scans the log, building a 
+Sled has an extremely naive checkpoint strategy. It periodically scans the log, building a snapshot from the segments it reads. A snapshot is effectively a CRDT, because it can use the LSN number on read messages as a last-write-wins register. It is currently the same mechanism as the recovery mechanism, where the data is read directly off the disk and page metadata is stored in a snapshot that is updated. The snapshot is entirely an optimization for recovery, and can be deleted without impacting recovery correctness.
+
+In the future, we can lean hard into the CRDT-like nature of recovery, and we can easily parallelize recovery up until the "safety buffer" for the last few segments of the log.
 
 ### Misc Considerations
 * [Designing Access Methods: The RUM Conjecture](https://stratos.seas.harvard.edu/files/stratos/files/rum.pdf)
