@@ -1,5 +1,12 @@
 Here's a look at where sled is at, and where it's going architecturally. The system is very much under active development, and we have a ways to go.
 
+People face unnecessary hardship when working with existing embedded databases. They tend to have sharp performance trade-offs, are difficult to tune, have unclear consistency guarantees, and are generally inflexible.
+
+* low configuration required to get great performance on a wide variety of workloads
+* first-class subscription semantics for operations on specified prefixes of keys
+* first-class programmatic access to binary replication stream
+* strongly serializable transactions
+
 ### Indexing
 sled is indexed using a Bw-Tree, which can achieve B+ tree-like read performance with LSM-tree-like write performance. Some recent research has suggested that a concurrent Adaptive Radix Tree (ART) may be able to perform significantly better for indexing, but said research has not sufficiently demonstrated that this is the case for an ART that is backed by disk. The Bw-Tree in sled is a relatively small amount of code compared to the pagecache underneath, and we will experiment with an ART that is backed by the same pagecache, comparing performance. But this is not a short-term priority.
 
