@@ -31,4 +31,8 @@ As of November 2018, sled is naive about where it puts rewritten pages. Future d
 
 ### Checkpointing
 
-https://15721.courses.cs.cmu.edu/spring2018/schedule.html
+### Misc Considerations
+[Designing Access Methods: The RUM Conjecture](https://stratos.seas.harvard.edu/files/stratos/files/rum.pdf)
+[How to Architect a Query Compiler, Revisited](https://www.cs.purdue.edu/homes/rompf/papers/tahboub-sigmod18.pdf)
+[WiscKey: Separating Keys from Values in SSD-conscious Storage](https://www.usenix.org/system/files/conference/fast16/fast16-papers-lu.pdf)
+[CMU 15-721 (Spring 2018) Advanced Database Systems](https://15721.courses.cs.cmu.edu/spring2018/schedule.html)
