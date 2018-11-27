@@ -1,0 +1,34 @@
+### Indexing
+sled is indexed using a Bw-Tree, which can achieve B+ tree-like read performance with LSM-tree-like write performance. Some recent research has suggested that a concurrent Adaptive Radix Tree (ART) may be able to perform significantly better for indexing, but said research has not sufficiently demonstrated that this is the case for an ART that is backed by disk. The Bw-Tree in sled is a relatively small amount of code compared to the pagecache underneath, and we will experiment with an ART that is backed by the same pagecache, comparing performance. But this is not a short-term priority.
+
+* [The Bw-Tree: A B-tree for New Hardware
+Platforms](https://15721.courses.cs.cmu.edu/spring2018/papers/08-oltpindexes1/bwtree-icde2013.pdf)
+* [Building a Bw-Tree Takes More Than Just Buzz Words](http://www.cs.cmu.edu/~huanche1/publications/open_bwtree.pdf)
+* [The ART of Practical Synchronization](https://15721.courses.cs.cmu.edu/spring2018/papers/09-oltpindexes2/leis-damon2016.pdf)
+
+### Caching
+sled uses a pagecache that is based on LLAMA. This lets us write small updates to pages without rewriting the entire page, achieving low write amplification. Flash storage lets us scatter random reads in parallel, so to read a logical page, we may read several fragments and collect them in memory. The pagecache can be used to back any high level structure, and provides a lock-free interface that supports RCU-style access patterns. When the number of page deltas reaches a certain length, we squish the page updates into a single blob.
+
+The caching is currently pretty naive. We use 2 ^ `cache_bits` cache shards. Each cache shard is a simple LRU cache implemented as a doubly-linked list protected by a `Mutex`. Future directions may take inspiration from ZFS's adaptive replacement cache, which gives us scan and thrash resistance. See [#65](https://github.com/spacejam/sled/issues/65).
+
+* [LLAMA: A Cache/Storage Subsystem for Modern Hardware](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/llama-vldb2013.pdf)
+* [Adaptive replacement cache](https://en.wikipedia.org/w/index.php?title=Adaptive_replacement_cache&oldid=865482923)
+
+### Concurrency Control
+
+### Storage
+sled splits the main storage file into fixed-sized segments. We track which pages live in which segments. A page may live in several segments, because we support writing partial updates to a page with our LLAMA-like approach. When a page with several fragments is squished together, we mark the page as freed from the previous segments. When a segment reaches a configurable low threshold of live pages, we start moving the remaining pages to other segments so that underutilized segments can be reused, and we generally keep the amount of fragmentation in the system controlled.
+
+As of November 2018, sled is naive about where it puts rewritten pages. Future directions will separate base pages from page deltas, and possibly have generational considerations. See [#450](https://github.com/spacejam/sled/issues/450).
+
+### Logging
+
+### IO
+
+### Replication
+
+### Reclamation
+
+### Checkpointing
+
+https://15721.courses.cs.cmu.edu/spring2018/schedule.html
