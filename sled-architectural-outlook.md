@@ -1,8 +1,9 @@
 Here's a look at where sled is at, and where it's going architecturally. The system is very much under active development, and we have a ways to go.
 
-People face unnecessary hardship when working with existing embedded databases. They tend to have sharp performance trade-offs, are difficult to tune, have unclear consistency guarantees, and are generally inflexible.
+People face unnecessary hardship when working with existing embedded databases. They tend to have sharp performance trade-offs, are difficult to tune, have unclear consistency guarantees, and are generally inflexible. Facebook uses distributed machine learning to find configurations that achieve great performance for specific workloads on rocksdb. 
 
-* low configuration required to get great performance on a wide variety of workloads
+This is how we aim to improve the situation:
+* low configuration required to get great performance on a wide variety of workloads by using a modern Bw-Tree and keeping workload metrics that allow us to self-tune
 * first-class subscription semantics for operations on specified prefixes of keys
 * first-class programmatic access to binary replication stream
 * strongly serializable transactions
