@@ -64,4 +64,4 @@ We would also like to move toward the delta-checkpoint model used in Hekaton, as
     * suggests that we should eventually aim for an approach that is shared-nothing across sockets, but lock-free within them
 
 ### Support, Development
-Want to prioritize a specific feature or get commercial help with using sled in your project? sled is being built by [Ferrous Systems](https://ferrous-systems.com), and we can work with you to solve a wide variety of storage problems across the latency-throughput, consistency, and price performance spectra. [Get in touch!](sled@ferrous-systems.com)
+Want to prioritize a specific feature or get commercial help with using sled in your project? sled is being built by [Ferrous Systems](https://ferrous-systems.com), and we can work with you to solve a wide variety of storage problems across the latency-throughput, consistency, and price performance spectra. [Get in touch!](mailto:sled@ferrous-systems.com)
