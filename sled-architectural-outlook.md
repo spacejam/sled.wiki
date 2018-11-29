@@ -1,6 +1,6 @@
-Here's a look at where sled is at, and where it's going architecturally. The system is very much under active development, and we have a ways to go.
+Here's a look at where sled is at, and where it's going architecturally. The system is very much under active development, and we have a ways to go. 
 
-People face unnecessary hardship when working with existing embedded databases. They tend to have sharp performance trade-offs, are difficult to tune, have unclear consistency guarantees, and are generally inflexible. Facebook uses distributed machine learning to find configurations that achieve great performance for specific workloads on rocksdb. 
+People face unnecessary hardship when working with existing embedded databases. They tend to have sharp performance trade-offs, are difficult to tune, have unclear consistency guarantees, and are generally inflexible. Facebook uses distributed machine learning to find configurations that achieve great performance for specific workloads on rocksdb. We would like to build sled so that it can be optimized using simple local methods, with as little user input as possible.
 
 This is how we aim to improve the situation:
 * low configuration required to get great performance on a wide variety of workloads by using a modern Bw-Tree and keeping workload metrics that allow us to self-tune
@@ -38,20 +38,28 @@ As of November 2018, sled is naive about where it puts rewritten pages. Future d
 * [WiscKey: Separating Keys from Values in SSD-conscious Storage](https://www.usenix.org/system/files/conference/fast16/fast16-papers-lu.pdf)
 
 ### Replication
-We want to give database implementors great tools for replicating their data backed by sled. We will provide first-class binary replication stream access, as well as subscription to high level tree updates that happen on specified prefixes.
+We want to give database implementors great tools for replicating their data backed by sled. We will provide first-class binary replication stream access, as well as subscription to high level tree updates that happen on specified prefixes. These updates should be witnessed in the same order that they appear in the log by all consumers.
 
 We will likely include a default replication implementation, based either on raft or harpoon (raft but with leases instead of a paxos register-based leadership mechanism to protect against bouncing leadership in the presence of partitions).
 
 ### Reclamation
 We use epoch-based reclamation to ensure that we don't free memory until any possible witnessing threads are done with their work. This is the mechanism that lets us return zero-copy to values in our pagecache for tree gets.
 
+Right now we use crossbeam-epoch for this. We may create a shallow fork (gladly contributed upstream if the maintainers are interested) that allows different kinds of workloads to bound the amount of garbage that they clean up, possibly punting more cleanups to a threadpool and operations that seem to prioritize throughput rather than latency.
+
 ### Checkpointing
 Sled has an extremely naive checkpoint strategy. It periodically takes the last snapshot, scans the segments in the log with an LSN higher than last LSN applied to the snapshot, building a snapshot from the segments it reads. A snapshot is effectively a CRDT, because it can use the LSN number on read messages as a last-write-wins register. It is currently the same mechanism as the recovery mechanism, where the data is read directly off the disk and page metadata is stored in a snapshot that is updated. The snapshot is entirely an optimization for recovery, and can be deleted without impacting recovery correctness.
 
 In the future, we can lean hard into the CRDT-like nature of recovery, and we can easily parallelize recovery up until the "safety buffer" for the last few segments of the log.
 
+We would also like to move toward the delta-checkpoint model used in Hekaton, as it would allow us to further parallelize generation of checkpoint information.
+
 ### Misc Considerations
 * [Designing Access Methods: The RUM Conjecture](https://stratos.seas.harvard.edu/files/stratos/files/rum.pdf)
+    * defines a set of parameters that our storage engines may always need to make trade-offs between
 * [How to Architect a Query Compiler, Revisited](https://www.cs.purdue.edu/homes/rompf/papers/tahboub-sigmod18.pdf)
+    * shows that we can compile queries without resorting to complex implementations by utilizing Futamura projections
 * [CMU 15-721 (Spring 2018) Advanced Database Systems](https://15721.courses.cs.cmu.edu/spring2018/schedule.html)
+    * a wonderful overview of the state of the art in various database topics. start here if you want to contribute deeply and don't know where to begin!
 * [Everything You Always Wanted to Know About Synchronization but Were Afraid to Ask](http://sigops.org/s/conferences/sosp/2013/papers/p33-david.pdf)
+    * suggests that we should eventually aim for an approach that is shared-nothing across sockets, but lock-free within them
