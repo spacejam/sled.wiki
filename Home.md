@@ -2,21 +2,27 @@
   <img src="https://raw.githubusercontent.com/spacejam/sled/master/art/tree_face.png" width="20%" height="auto" />
 </p>
 
-sled is an embedded database aiming to provide a flexible and performant interface to your data
+#### what is sled?
 
-# features
-
+* an embedded kv store
 * ordered map API
 * fully atomic single-key operations, supports CAS
 * zero-copy reads
 * merge operators
+* forward and reverse iterators
+* a monotonic ID generator capable of giving out 75-125 million unique IDs per second
 * [zstd](https://github.com/facebook/zstd) compression (use the zstd build feature)
 * cpu-scalable lock-free implementation
 * SSD-optimized log-structured storage
 
-# goals
+#### why another kv store?
+
+People face unnecessary hardship when working with existing embedded databases. They tend to have sharp performance trade-offs, are difficult to tune, have unclear consistency guarantees, and are generally inflexible. Facebook uses distributed machine learning to find configurations that achieve great performance for specific workloads on rocksdb. We would like to build sled so that it can be optimized using simple local methods, with as little user input as possible.
+
+This is how we aim to improve the situation:
 
 1. don't make the user think. the interface should be obvious.
 1. don't surprise users with performance traps.
 1. don't wake up operators. bring reliability techniques from academia into real-world practice.
 1. don't use so much electricity. our data structures should play to modern hardware's strengths.
+
