@@ -26,3 +26,4 @@ This is how we aim to improve the situation:
 1. don't wake up operators. bring reliability techniques from academia into real-world practice.
 1. don't use so much electricity. our data structures should play to modern hardware's strengths.
 
+sled is written by people with experience designing, building, testing, and operating databases at high scales. we think the situation can be improved.
