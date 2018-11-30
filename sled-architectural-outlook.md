@@ -9,7 +9,7 @@ People face unnecessary hardship when working with existing embedded databases. 
 This is how we aim to improve the situation:
 * low configuration required to get great performance on a wide variety of workloads by using a modern Bw-Tree and keeping workload metrics that allow us to self-tune
 * first-class subscription semantics for operations on specified prefixes of keys
-* first-class programmatic access to binary replication stream
+* first-class programmatic access to the binary replication stream
 * strongly serializable transactions
 
 ### Indexing
