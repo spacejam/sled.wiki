@@ -1,9 +1,15 @@
-sled uses the following tests:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/spacejam/sled/master/art/tree_face.png" width="20%" height="auto" />
+</p>
+
+We believe operators of stateful systems should get as much sleep as they want. We take testing seriously, and we take pains to avoid the pesticide paradox wherever possible. 
+
+sled uses the following testing strategies, and is eager to expand their use:
 
 * quickcheck-based model testing on the Tree, PageCache, and Log
-* proptest-based model testing on the PageTable using the model crate
-* linearizability testing on the PageTable
-* deterministic concurrent model testing using linux realtime priorities
+* proptest-based model testing on the PageTable using the [model](https://docs.rs/model) testing library
+* linearizability testing on the PageTable using the [model](https://docs.rs/model) testing library
+* deterministic concurrent model testing using linux realtime priorities, approaching the utility of the PULSE system available for the Erlang ecosystem 
 * ThreadSanitizer on a concurrent workload
 * LeakSanitizer on a concurrent workload
 * failpoints with model testing: at every IO operation, a test can cause the system to simulate a crash 
