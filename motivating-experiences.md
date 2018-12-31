@@ -40,6 +40,7 @@ Most of the points below are learned from being burned, rather than delighted.
 * modify raft to use leader leases instead of using the paxos register, avoiding livelocks in the presence of simple partitions
 * give users flexible interfaces
 * reactive semantics are awesome, but access must be done through smart clients, because users will assume watches are reliable
+* if we have smart clients anyway, quorum reads can be cheap by lower-bounding future reads to the raft id last observed
 * expose the metrics and operational levers required to build a self-driving stateful system on top of k8s/mesos/cloud providers/etc...
 
 #### Tendermint
