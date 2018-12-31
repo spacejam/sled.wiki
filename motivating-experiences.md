@@ -46,7 +46,7 @@ Most of the points below are learned from being burned, rather than delighted.
 * build things in a testable way from the beginning
 * don't seek gratuitous concurrency
 * allow replication streams to be used in flexible ways
-* instant finality is mandatory for nice high-level interfaces that don't push optimism (and rollbacks) into interfacing systems
+* instant finality (or interface finality, the thing should be done by the time the request successfully returns to the client) is mandatory for nice high-level interfaces that don't push optimism (and rollbacks) into interfacing systems
 
 #### LMDB
 * approach a wait-free tree traversal for reads
