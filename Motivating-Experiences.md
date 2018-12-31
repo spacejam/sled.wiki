@@ -27,10 +27,13 @@ Most of the points below are learned from being burned, rather than delighted.
 * don't split "the source of truth" across too many decoupled systems or you will always have downtime
 * give users first-class APIs to peer into their system state without forcing them to write scrapers
 * serve http pages for high-level overviews and possibly log access
+* coprocessors are awesome but people should have easy ways of doing secondary indexing
 
 #### RocksDB
 * give users tons of flexibility with different usage patterns
 * don't force users to use distributed machine learning to discover configurations that work for their use cases
+* merge operators are extremely powerful
+* merge operators should be usable from serial transactions across multiple keys
 
 #### etcd
 * raft makes operating replicated systems SO MUCH EASIER than popular relational systems / redis etc...
