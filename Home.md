@@ -5,6 +5,7 @@
 #### what is sled?
 
 * an embedded kv store
+* a construction kit for stateful systems
 * ordered map API similar to a Rust `BTreeMap<Vec<u8>, Vec<u8>>`
 * fully atomic single-key operations, supports CAS
 * zero-copy reads
