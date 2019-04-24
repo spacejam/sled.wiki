@@ -46,6 +46,7 @@ As of November 2018, sled is naive about where it puts rewritten pages. Future d
 * [The Unwritten Contract of Solid State Drives](http://pages.cs.wisc.edu/~jhe/eurosys17-he.pdf)
 * [The five-minute rule twenty years later, and how flash memory changes the rules](http://www.cs.cmu.edu/~damon2007/pdf/graefe07fiveminrule.pdf)
 * [An Efficient Memory-Mapped Key-Value Store for FlashStorage](http://www.exanest.eu/pub/SoCC18_efficient_kv_store.pdf)
+* [Generalized File System Dependencies](http://featherstitch.cs.ucla.edu/publications/featherstitch-sosp07.pdf)
 
 ### Replication
 We want to give database implementors great tools for replicating their data backed by sled. We will provide first-class binary replication stream access, as well as subscription to high level tree updates that happen on specified prefixes. These updates should be witnessed in the same order that they appear in the log by all consumers.
