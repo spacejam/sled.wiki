@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/spacejam/sled/master/art/tree_face.png" width="20%" height="auto" />
 </p>
 
-As of sled `0.16.8` we support the [`watch_prefix` feature](https://docs.rs/sled/0.24.1/sled/struct.Tree.html#method.watch_prefix) which allows a caller to create an iterator over all events that happen to keys that begin with a specified prefix. Supplying an empty vector allows you to subscribe to all updates on the `Tree`. 
+As of sled `0.16.8` we support the [`watch_prefix` feature](https://docs.rs/sled/latest/sled/struct.Tree.html#method.watch_prefix) which allows a caller to create an iterator over all events that happen to keys that begin with a specified prefix. Supplying an empty vector allows you to subscribe to all updates on the `Tree`. 
 
 #### reactive architectures
 Subscription to keys prefixed with "topic names" can allow you to treat sled as a durable message bus.
