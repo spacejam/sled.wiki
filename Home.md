@@ -35,6 +35,6 @@ Building a database takes years. Designers of databases make bets about target u
 1. more cores on servers, spanning sockets and numa domains
 1. the vast majority of content consumption and generation happening on phones
 1. compute migrating to the edge, into CDNs
-1. eventually-consistent replication techniques at the edge
-1. strongly-consistent replication techniques within and in some cases across datacenters
+1. conflict-free and OT-based replication techniques at the edge
+1. strongly-consistent replication techniques within and between datacenters
 1. event-driven architectures which benefit heavily from subscription/watch semantics
