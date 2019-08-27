@@ -25,10 +25,10 @@ fn concatenate_merge(
 
 let config = ConfigBuilder::new()
   .temporary(true)
-  .merge_operator(concatenate_merge)
   .build();
 
 let tree = Tree::start(config).unwrap();
+tree.set_merge_operator(concatenate_merge);
 
 tree.set(k, vec![0]);
 tree.merge(k, vec![1]);
