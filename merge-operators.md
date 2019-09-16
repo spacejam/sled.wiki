@@ -50,4 +50,4 @@ assert_eq!(tree.get(&k), Ok(Some(vec![4])));
 Merge operators can be used to express arbitrarily complex logic. You can use them to implement any sort of high-level data structure on top of sled, using merges of different values to represent your desired operations. Similar to the above example, you could implement a list that lets you push items. Bloom filters are particularly easy to implement, and merge operators also are quite handy for building persistent CRDTs.
 
 ### warnings
-If you start a database using a merge operator, you will always need to provide one in the future. If you call `merge` without setting a merge operator, an error will be returned.
+If you call `merge` without setting a merge operator, an error will be returned. Merge operators may be changed over time, but make sure you do this carefully to avoid race conditions. If you need to push a one-time operation to a value, use `update_and_fetch` or `fetch_and_update` instead.
