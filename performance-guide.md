@@ -1,6 +1,6 @@
 ## Built-In Profiler
 
-To get a summary of latency histograms relating to different operations you've used on a sled database, sled can print a nice table when the Db is dropped by setting `print_profile_on_drop(true)` on a `ConfigBuilder`:
+To get a summary of latency histograms relating to different operations you've used on a sled database, sled can print a nice table when the Db is dropped by disabling the "no_metrics" default feature and setting `print_profile_on_drop(true)` on a `ConfigBuilder`:
 ```
 let config = sled::ConfigBuilder::new()
     .print_profile_on_drop(true)
@@ -9,7 +9,7 @@ let config = sled::ConfigBuilder::new()
 let db = sled::Db::start(config).unwrap();
 ```
 
-This is useful for finding outliars, general percentiles about usage, and especially for debugging performance issues if you create an issue on github.
+This is useful for finding outliers, general percentiles about usage, and especially for debugging performance issues if you create an issue on github.
 
 ## Use jemalloc
 
