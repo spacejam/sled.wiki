@@ -14,6 +14,7 @@ Over the years that sled development has been active, some practices have been c
 
 # when testing and performance collide
 
+* cold code is buggy code
 * if you see a significant optimization that will make correctness-critical codepaths harder to hit in tests, the optimization should only be created if it's possible to artificially increase the chances of hitting the codepath in test. Fox example, sled defaults to having an 8mb write buffer, but during tests we often turn it down to 512 bytes so that we can really abuse the correctness-critical aspects of its behavior. 
 
 # numbers
