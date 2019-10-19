@@ -31,4 +31,4 @@ Over the years that sled development has been active, some practices have been c
 
 # coding conventions
 
-* Self should be avoided. We have a lot of code, and it provides no context if people are jumping around a lot.
+* Self should be avoided. We have a lot of code, and it provides no context if people are jumping around a lot. Redundancy here improves orientation.
