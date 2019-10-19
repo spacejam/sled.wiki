@@ -12,6 +12,10 @@ Over the years that sled development has been active, some practices have been c
 * For IO code, it must have a failpoint so that IO errors can be injected during testing, as most bugs in cloud systems happen in the untested error-handling code
 * Lean heavily into model-based property testing. sled should act like a BTreeMap, even after crashes
 
+# when testing and performance collide
+
+* if you see a significant optimization that will make correctness-critical codepaths harder to hit in tests, the optimization should only be created if it's possible to artificially increase the chances of hitting the codepath in test. Fox example, sled defaults to having an 8mb write buffer, but during tests we often turn it down to 512 bytes so that we can really abuse the correctness-critical aspects of its behavior. 
+
 # numbers
 
 * No silent truncation should ever occur when converting numbers
