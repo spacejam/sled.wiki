@@ -17,7 +17,7 @@ Over the years that sled development has been active, some practices have been c
 * No silent truncation should ever occur when converting numbers
 * No silent wrapping should occur
 * Crash or return a ReportableBug error in these cases
-* `as` is basically forbidden due to the tendency to lose vital information
+* `as` is forbidden for anything that could lose information
 * Clippy's cast lints help us here, and it has been added to all pull requests
 
 # package
