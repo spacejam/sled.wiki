@@ -78,6 +78,3 @@ We would also like to move toward the delta-checkpoint model used in Hekaton, as
     * a wonderful overview of the state of the art in various database topics. start here if you want to contribute deeply and don't know where to begin!
 * [Everything You Always Wanted to Know About Synchronization but Were Afraid to Ask](http://sigops.org/s/conferences/sosp/2013/papers/p33-david.pdf)
     * suggests that we should eventually aim for an approach that is shared-nothing across sockets, but lock-free within them
-
-### Support, Development
-Want to prioritize a specific feature or get commercial help with using sled in your project? [Ferrous Systems](https://ferrous-systems.com) provides commercial support for sled, and can work with you to solve a wide variety of storage problems across the latency-throughput, consistency, and price performance spectra. [Get in touch!](mailto:sled@ferrous-systems.com). We're on Open Collective now if you'd like to buy the project a coffee!
